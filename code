@@ -1,0 +1,134 @@
+from abc import ABC, abstractmethod
+
+
+# Exercise 1, 2, and 6: Abstract Person class with encapsulation
+class Person(ABC):
+    def __init__(self, name, age):
+        self.name = name
+        self.__age = age  # Private attribute (encapsulation)
+
+    def get_age(self):
+        # Access the private age safely through a method.
+        return self.__age
+
+    @abstractmethod
+    def role(self):
+        # Every subclass must provide its own role().
+        pass
+
+
+# Exercise 3: Student inherits from Person
+class Student(Person):
+    def study(self):
+        print(f"{self.name} is studying")
+
+    def role(self):
+        print(f"{self.name} is a student")
+
+# Exercise 4: Teacher inherits from Person
+class Teacher(Person):
+    def teach(self):
+        print(f"{self.name} is teaching")
+
+    def role(self):
+        print(f"{self.name} is a teacher")
+
+
+# Exercise 7: Principal inherits from Person
+class Principal(Person):
+    def manage_school(self):
+        print(f"{self.name} is managing the school")
+
+    def role(self):
+        print(f"{self.name} is the principal")
+
+
+
+# Exercise 7: Principal inherits from Person
+class Principal(Person):
+    def manage_school(self):
+        print(f"{self.name} is managing the school")
+
+    def role(self):
+        print(f"{self.name} is the principal")
+
+
+# Exercise 8: GuidanceCounselor inherits from Person
+class GuidanceCounselor(Person):
+    def assist_students(self):
+        print(f"{self.name} is assisting students")
+
+    def role(self):
+        print(f"{self.name} is a guidance counselor")
+
+
+# Exercise 9: Demonstrate all four pillars of OOP
+if __name__ == "__main__":
+    # Create the objects using the names and ages from the activity.
+    student1 = Student("Zoe", 20)
+    teacher1 = Teacher("Leanne", 30)
+    principal1 = Principal("Mr. R", 55)
+    counselor1 = GuidanceCounselor("Ms. Calumpang", 35)
+
+    print("===== STUDENT =====")
+    print(f"Name: {student1.name}")
+    print(f"Age: {student1.get_age()}")
+    student1.study()
+    student1.role()
+
+    print("\n===== TEACHER =====")
+    print(f"Name: {teacher1.name}")
+    print(f"Age: {teacher1.get_age()}")
+    teacher1.teach()
+    teacher1.role()
+
+    print("\n===== PRINCIPAL =====")
+    print(f"Name: {principal1.name}")
+    print(f"Age: {principal1.get_age()}")
+    principal1.manage_school()
+    principal1.role()
+
+    print("\n===== GUIDANCE COUNSELOR =====")
+    print(f"Name: {counselor1.name}")
+    print(f"Age: {counselor1.get_age()}")
+    counselor1.assist_students()
+    counselor1.role()
+
+    # All objects are stored in one list.
+    people = [student1, teacher1, principal1, counselor1]
+
+    print("\n===== POLYMORPHISM: SAME role() CALL =====")
+    for person in people:
+        person.role()
+
+# Reflection for Exercise 2:
+    # It is better to access __age through get_age() because the private
+    # attribute is protected from direct access and can be controlled
+    # through a method.
+
+    # Person is abstract, so this would raise a TypeError:
+    # person1 = Person("Zoe", 20)
+
+# Reflection Questions & Answers
+# 2. Answers to the reflection questions
+
+# 1. How does encapsulation protect information in the Person class?
+
+# Encapsulation protects information by making the __age attribute private. It prevents direct access to the attribute and allows users to retrieve its value through the get_age() method.
+
+# 2. How does Student inherit features from Person?
+# he Student class inherits the attributes and methods of Person using Student(Person). This allows Student to use the name, get_age(), and other inherited features without rewriting them.
+
+# 3. Why can role() produce different results for different objects?
+# Because of polymorphism. Each class has its own implementation of the role() method, allowing the same method call to produce different outputs depending on the object.
+
+# 4. Why is Person made an abstract class?
+# Person is an abstract class because it serves as a general template for other classes. It requires subclasses to implement the role() method and prevents the creation of a Person object directly.
+
+# 5. How do the four pillars work together in this program?
+
+# The four pillars work together to create an organized and reusable program:
+# - Encapsulation: Protects private information such as age.
+# - Inheritance: Allows Student, Teacher, Principal, and GuidanceCounselor to inherit from Person.
+# - Polymorphism: Allows different classes to use the same role() method with different behaviors.
+# - Abstraction: Provides a general structure through the abstract Person class.
